@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Math for Programmers: Chapter 1 – Computers and Numbers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5fb4;
+            --accent: #34c759;
+            --bg: #fafafa;
+            --text: #1a1a1a;
+            --code-bg: #f4f4f4;
+            --border: #e0e0e0;
+        }
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        h1, h2, h3, h4 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 2.5rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        h3 {
+            font-size: 1.4rem;
+            color: #2c3e50;
+        }
+        p {
+            margin: 1.2rem 0;
+            text-align: justify;
+        }
+        blockquote {
+            background: #f0f7ff;
+            border-left: 5px solid var(--primary);
+            margin: 2rem 0;
+            padding: 1.5rem;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+        code {
+            font-family: 'Source Code Pro', monospace;
+            background: var(--code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.95em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.8rem;
+            text-align: center;
+        }
+        th {
+            background: #e6f0ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .highlight {
+            background: #fffacd;
+            padding: 0.1em 0.3em;
+            border-radius: 3px;
+        }
+        .tip {
+            background: #e6f9e6;
+            border: 1px solid var(--accent);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 0.95em;
+        }
+        .tip::before {
+            content: "💡 Tip: ";
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .warning {
+            background: #ffe6e6;
+            border: 1px solid #e63946;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: #a30606;
+        }
+        .warning::before {
+            content: "⚠️ Warning: ";
+            font-weight: bold;
+        }
+        .fig {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin: 1rem 0;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 2rem 0;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #0d47a1;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26,95,180,0.3);
+        }
+        .author {
+            text-align: center;
+            margin: 3rem 0 1rem;
+            font-style: italic;
+            color: #666;
+        }
+        .cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        .cta h3 {
+            color: white;
+            margin-top: 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            pre {
+                padding: 1rem;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<h1>Computers and Numbers</h1>
+<p class="author"><em>From <strong>Math for Programmers</strong> by Ronald T. Kneusel</em></p>
+
+<blockquote>
+<p><strong>“The purpose of computing is insight, not numbers.”</strong><br>
+— <em>Richard Hamming (1915–1998)</em></p>
+</blockquote>
+
+<p>Because this is a <em>math book for programming</em>, we must understand the <strong>interface between math and computers</strong> — between the way math views numbers and the way computers <em>instantiate</em> them in physical memory.</p>
+
+<p>While mathematicians debate the reality of numbers, for programmers, <strong>numbers are real</strong>: they exist as binary patterns in RAM. This chapter lays the foundation for everything that follows.</p>
+
+<hr>
+
+<h2>Numbers and Number Bases</h2>
+
+<p>You know <code>101</code> means <strong>one hundred and one</strong> in base 10:</p>
+
+<pre><code>101₁₀ = 1×10² + 0×10¹ + 1×10⁰ = 100 + 1 = 101
+</code></pre>
+
+<p>But what if we change the base?</p>
+
+<div class="tip">
+Any number can be written in <strong>any base B</strong> using digits from <code>0</code> to <code>B-1</code>.
+</div>
+
+<h3>Binary, Octal, and Hexadecimal</h3>
+
+<p>Programmers live in three bases:</p>
+
+<table>
+    <tr><th>Base</th><th>Name</th><th>Digits</th><th>Example</th></tr>
+    <tr><td>2</td><td>Binary</td><td>0,1</td><td><code>1011₂ = 11₁₀</code></td></tr>
+    <tr><td>8</td><td>Octal</td><td>0–7</td><td><code>1234.567₈ ≈ 668.73</code></td></tr>
+    <tr><td>16</td><td>Hex</td><td>0–9,A–F</td><td><code>0xDEAD = 57005</code></td></tr>
+</table>
+
+<h4>Python Quick Hits</h4>
+
+<pre><code>>>> 0b10100101
+165
+>>> bin(11)
+'0b1011'
+>>> hex(8675309)
+'0x845fed'
+</code></pre>
+
+<div class="tip">
+<code>int(string, base)</code> converts any base (2–36) to decimal.
+</div>
+
+<h3>Converting Between Bases</h3>
+
+<p><strong>Binary ↔ Octal/Hex:</strong> Group by 3 or 4 digits.</p>
+
+<pre><code>1011110011101₂
+→ 1 011 110 011 101 = <strong>13635₈</strong>
+→ 0001 0111 1001 1101 = <strong>179D₁₆</strong>
+</code></pre>
+
+<p><strong>Decimal → Binary:</strong> Repeated division by 2.</p>
+
+<pre><code>359 ÷ 2 = 179 r1
+179 ÷ 2 =  89 r1
+ 89 ÷ 2 =  44 r1
+ 44 ÷ 2 =  22 r0
+ 22 ÷ 2 =  11 r0
+ 11 ÷ 2 =   5 r1
+  5 ÷ 2 =   2 r1
+  2 ÷ 2 =   1 r0
+  1 ÷ 2 =   0 r1
+
+→ <strong>101100111₂</strong>
+</code></pre>
+
+<h4>Horner’s Method (Recurrence)</h4>
+
+<p>Convert <code>25064₇</code> to decimal:</p>
+
+<table>
+    <tr><th>i</th><th>dᵢ</th></tr>
+    <tr><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>2 + 7×0 = 2</td></tr>
+    <tr><td>2</td><td>5 + 7×2 = 19</td></tr>
+    <tr><td>3</td><td>0 + 7×19 = 133</td></tr>
+    <tr><td>4</td><td>6 + 7×133 = 937</td></tr>
+    <tr><td>5</td><td>4 + 7×937 = <strong>6563</strong></td></tr>
+</table>
+
+<h4>Python: Decimal → Any Base</h4>
+
+<pre><code>def dec2base(d, b):
+    def digit(r):
+        return chr(48 + r if r < 10 else 55 + r)
+    m = ""
+    while d:
+        d, r = d // b, d % b
+        m = digit(r) + m
+    return m or "0"
+
+>>> dec2base(6563, 7)
+'25064'
+</code></pre>
+
+<hr>
+
+<h2>How Computers Represent Numbers</h2>
+
+<h3>Integers: Exact (Within Limits)</h3>
+
+<p>Stored as <strong>binary</strong>. But size matters:</p>
+
+<table>
+    <tr><th>Bits</th><th>Unsigned Max</th></tr>
+    <tr><td>8</td><td>255</td></tr>
+    <tr><td>16</td><td>65,535</td></tr>
+    <tr><td>32</td><td>4,294,967,295</td></tr>
+    <tr><td>64</td><td>18,446,744,073,709,551,615</td></tr>
+</table>
+
+<h4>Negative Numbers: Two’s Complement</h4>
+
+<p>To negate:</p>
+<ol>
+    <li>Write positive in binary</li>
+    <li>Flip all bits</li>
+    <li>Add 1</li>
+</ol>
+
+<pre><code>42  = 00101010
+     → 11010101
+     → 11010110 = -42
+</code></pre>
+
+<p>Range for <em>n</em>-bit signed: <code>[-2^{n-1}, 2^{n-1}-1]</code></p>
+
+<h4>Endianness: Big vs Little</h4>
+
+<p>How are multi-byte numbers stored?</p>
+
+<table>
+    <tr><th>Order</th><th>Memory Layout (0x11223344)</th></tr>
+    <tr><td>Big-Endian</td><td>11 22 33 44</td></tr>
+    <tr><td>Little-Endian</td><td>44 33 22 11</td></tr>
+</table>
+
+<div class="tip">
+Intel/AMD = Little-Endian. Network = Big-Endian.
+</div>
+
+<pre><code>// C: Check endianness
+uint32_t v = 0x11223344;
+uint8_t *p = (uint8_t*)&v;
+printf(*p == 0x44 ? "little" : "big");
+</code></pre>
+
+<hr>
+
+<h2>Floating-Point: The Illusion of Reals</h2>
+
+<p><strong>IEEE 754</strong> is the global standard.</p>
+
+<h3>32-bit Float (binary32)</h3>
+
+<div class="fig">
+    <strong>31</strong> <strong>30────23</strong> <strong>22─────────────────0</strong><br>
+    S  E (8 bits)   M (23 bits)
+</div>
+
+<p><strong>Value:</strong></p>
+
+<pre><code>± (1.M) × 2^{E-127}
+</code></pre>
+
+<ul>
+    <li><code>S</code> = sign (0 = +, 1 = –)</li>
+    <li><code>E</code> = exponent (bias 127)</li>
+    <li><code>M</code> = mantissa (<em>implied leading 1</em>)</li>
+</ul>
+
+<h4>Example: 2.718</h4>
+
+<pre><code>402df3b6₁₆ → 0 10000000 01011011111001110110110₂
+→ (+)(1.01011011111001110110110₂) × 2^{128-127}
+→ 1.359... × 2¹ ≈ 2.71799994
+</code></pre>
+
+<div class="warning">
+<strong>Round-off error!</strong> 2.718 → 2.71799994 in float32.
+</div>
+
+<h3>64-bit Double</h3>
+
+<p>11-bit exponent (bias 1023), 52-bit mantissa.</p>
+
+<hr>
+
+<h2>Round-Off Error in Action</h2>
+
+<p>Repeat this <em>mathematically identity</em> on <code>p = π</code>:</p>
+
+<pre><code>p ← p³ + 33p² + 1
+p ← p – 1
+p ← p – 33π²
+p ← p / π²
+</code></pre>
+
+<p>Should return <code>π</code>. But in floating-point?</p>
+
+<table>
+    <tr><th>Iterations</th><th>Result (float64)</th></tr>
+    <tr><td>1</td><td>3.141592653589794892</td></tr>
+    <tr><td>5</td><td>3.141592654174879318</td></tr>
+    <tr><td>8</td><td>3.141600750372200768</td></tr>
+    <tr><td>12</td><td>5.888247109948734348</td></tr>
+    <tr><td>14</td><td><strong>148,565.99</strong></td></tr>
+</table>
+
+<div class="warning">
+<strong>Catastrophic failure!</strong> Floating-point is <em>approximate</em>.
+</div>
+
+<h3>NaN and Infinity</h3>
+
+<pre><code>log(-4.3) → NaN
+exp(1000) → inf
+</code></pre>
+
+<hr>
+
+<h2>Key Takeaways</h2>
+
+<ul>
+    <li><strong>Integers:</strong> Exact in range, two’s complement for negatives</li>
+    <li><strong>Floats:</strong> Approximate, IEEE 754, round-off error is real</li>
+    <li><strong>Precision scales with exponent</strong> — smallest near 2⁰</li>
+    <li><strong>Never assume floating-point equality</strong></li>
+</ul>
+
+<div class="cta">
+    <h3>Ready for Chapter 2?</h3>
+    <p><strong>Sets and Abstract Algebra</strong> — the mathematical foundation of all programming.</p>
+    <a href="https://github.com/rkneusel9/MathForProgramming" class="btn">Get the Code on GitHub</a>
+</div>
+
+<p style="text-align: center; color: #888; font-size: 0.9em;">
+    Adapted from <em>Math for Programmers</em> by Ronald T. Kneusel<br>
+    © 2025 | <a href="mailto:rkneuselbooks@gmail.com">Contact the Author</a>
+</p>
+
+</div>
+</body>
+</html>
