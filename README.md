@@ -30,13 +30,6 @@ It explores the **fundamental interface between mathematics and computers** — 
 
 - [Number Bases](#number-bases)
 - [Integer Representation](#integer-representation)
-- [Floating-Point (IEEE 754)](#floating-point-ieee-754)
-- [Round-Off Error Demo](#round-off-error-demo)
-- [NaN & Infinity](#nan--infinity)
-- [Code Examples](#code-examples)
-- [Run the Demos](#run-the-demos)
-- [Key Takeaways](#key-takeaways)
-- [Further Reading](#further-reading)
 
 ---
 
